@@ -144,8 +144,6 @@
 
     // Domyślne 3 serie
     addSeriesRow(1);
-    addSeriesRow(2);
-    addSeriesRow(3);
 
     addSetBtn.addEventListener('click', () => {
       const next = list.children.length + 1;

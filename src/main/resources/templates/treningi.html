@@ -30,15 +30,46 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr th:each="trening : ${trainings}">
-                        <td th:text="${trening.name}">Nazwa</td>
-                        <td th:text="${#lists.size(trening.exercises)}">0</td>
-                        <td>
-                            <span th:text="${trening.createdAt != null ?
-                            T(java.time.format.DateTimeFormatter).ofPattern('dd-MM-yyyy').format(trening.createdAt) : 'brak danych'}"
-                            >brak danych</span>
-                        </td>
-                    </tr>
+                    <th:block th:each="trening : ${trainings}">
+                        <tr th:object="${trening}" class="training-row" th:attr="data-target='details-' + *{id}" style="cursor:pointer;">
+                            <td th:text="*{name}">Nazwa</td>
+                            <td th:text="${#lists.size(trening.exercises)}">0</td>
+                            <td>
+                                <span th:text="${trening.createdAt != null ?
+                                T(java.time.format.DateTimeFormatter).ofPattern('dd-MM-yyyy').format(trening.createdAt) : 'brak danych'}"
+                                >brak danych</span>
+                            </td>
+                        </tr>
+                        <tr th:id="${'details-' + trening.id}" class="details-row" style="display:none;">
+                            <td colspan="3">
+                                <div th:if="${trening.exercises != null and !#lists.isEmpty(trening.exercises)}">
+                                    <div th:each="ex : ${trening.exercises}" style="margin-bottom:16px; text-align:left;">
+                                        <div style="font-weight:600; margin-bottom:6px; color:#0f1724;">
+                                            <span th:text="${ex.name}">Nazwa ćwiczenia</span>
+                                            <span style="color:#6b7280; font-weight:500; margin-left:8px;" th:text="${'(' + #lists.size(ex.sets) + ' serii)'}">(0 serii)</span>
+                                        </div>
+                                        <table style="width:100%; border-collapse:collapse;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(15,37,64,0.08);">Seria</th>
+                                                    <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(15,37,64,0.08);">Ciężar</th>
+                                                    <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(15,37,64,0.08);">Powtórzenia</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr th:each="set, stat : ${ex.sets}">
+                                                    <td style="padding:8px; border-bottom:1px solid rgba(15,37,64,0.06);" th:text="${stat.index + 1}">1</td>
+                                                    <td style="padding:8px; border-bottom:1px solid rgba(15,37,64,0.06);" th:text="${set.weight != null ? set.weight + ' kg' : '-'}">-</td>
+                                                    <td style="padding:8px; border-bottom:1px solid rgba(15,37,64,0.06);" th:text="${set.repetition != null ? set.repetition : '-'}">-</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div th:if="${trening.exercises == null or #lists.isEmpty(trening.exercises)}" style="color:#6b7280;">Brak ćwiczeń</div>
+                            </td>
+                        </tr>
+                    </th:block>
                 </tbody>
             </table>
             <div th:if="${trainings == null or #lists.isEmpty(trainings)}" class="no-trainings">
@@ -47,5 +78,6 @@
         </div>
     </main>
 </div>
+<script src="/treningi.js"></script>
 </body>
 </html>

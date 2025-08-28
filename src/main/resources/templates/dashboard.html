@@ -24,13 +24,12 @@
             <h2>Twoje BMI</h2>
             <div th:if="${bmi != null}" class="bmi-card">
                 <div class="bmi-value">
-                    <span class="bmi-number" th:text="${#numbers.formatDecimal(bmi, 1, 1)}">22.5</span>
-                    <span class="bmi-unit">kg/m²</span>
+                    <span class="bmi-number" th:text="${#numbers.formatDecimal(bmi, 1, 1)}"></span>
                 </div>
-                <div class="bmi-category" th:text="${bmiCategory}">Waga prawidłowa</div>
+                <div class="bmi-category" th:text="${bmiCategory}"></div>
                 <div class="bmi-info">
-                    <small>Wzrost: <span th:text="${session.user.height}">170</span> cm</small>
-                    <small>Waga: <span th:text="${session.user.weight}">70</span> kg</small>
+                    <small>Wzrost: <span th:text="${session.user.height}"></span> cm</small>
+                    <small>Waga: <span th:text="${session.user.weight}"></span> kg</small>
                 </div>
             </div>
             <div th:if="${bmi == null}" class="bmi-missing">

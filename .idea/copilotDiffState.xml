@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/dto/ApiResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/dto/ApiResponse.java" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/dto/LoginRequest.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/dto/LoginRequest.java" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/dto/RegisterRequest.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/dto/RegisterRequest.java" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/rest/CommonApi.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/rest/CommonApi.java" />
+              <option name="originalContent" value="package com.comarch.szkolenia.FormUp.controllers.rest;&#10;&#10;import org.springframework.web.bind.annotation.RequestMapping;&#10;import org.springframework.web.bind.annotation.RestController;&#10;&#10;@RestController&#10;@RequestMapping(&quot;/api/common&quot;)&#10;public class CommonApi {&#10;}&#10;" />
+              <option name="updatedContent" value="package com.comarch.szkolenia.FormUp.controllers.rest;&#10;&#10;import org.springframework.web.bind.annotation.RequestMapping;&#10;import org.springframework.web.bind.annotation.RestController;&#10;&#10;@RestController&#10;@RequestMapping(&quot;/api/common&quot;)&#10;public class CommonApi {&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/rest/UserApi.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/com/comarch/szkolenia/FormUp/controllers/rest/UserApi.java" />
+              <option name="originalContent" value="package com.comarch.szkolenia.FormUp.controllers.rest;&#10;&#10;import com.comarch.szkolenia.FormUp.dao.impl.UserDAO;&#10;import com.comarch.szkolenia.FormUp.exceptions.LoginAlreadyExistException;&#10;import com.comarch.szkolenia.FormUp.model.User;&#10;import com.comarch.szkolenia.FormUp.services.impl.AuthenticationService;&#10;import lombok.RequiredArgsConstructor;&#10;import org.springframework.http.HttpStatus;&#10;import org.springframework.http.ResponseEntity;&#10;import org.springframework.web.bind.annotation.*;&#10;&#10;@RestController&#10;@RequestMapping(&quot;/rest/api/v1/users&quot;)&#10;@RequiredArgsConstructor&#10;public class UserApi {&#10;    private final UserDAO userDAO;&#10;    private final AuthenticationService authenticationService;&#10;&#10;    @GetMapping(&quot;/{id}&quot;)&#10;    public ResponseEntity&lt;User&gt; getById(@PathVariable(&quot;id&quot;) int id) {&#10;        return this.userDAO.getById(id)&#10;                .map(user -&gt; {&#10;                    user.setPassword(null);&#10;                    return ResponseEntity.ok(user);&#10;                })&#10;                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());&#10;    }&#10;&#10;    @GetMapping(&quot;&quot;)&#10;    public ResponseEntity&lt;User&gt; getByLogin(@RequestParam(&quot;login&quot;) String login) {&#10;        return this.userDAO.getByLogin(login)&#10;                .map(user -&gt; { &#10;                    user.setPassword(null);&#10;                    return ResponseEntity.ok(user);&#10;                })&#10;                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());&#10;    }&#10;&#10;    @PostMapping&#10;    public ResponseEntity&lt;User&gt; create(@RequestBody User user) {&#10;        try {&#10;            user.setId(0);&#10;            this.authenticationService.register(user);&#10;            user.setPassword(null);&#10;            return ResponseEntity.status(HttpStatus.CREATED).body(user);&#10;        } catch (LoginAlreadyExistException e) {&#10;            return ResponseEntity.status(HttpStatus.CONFLICT).build();&#10;        }&#10;    }&#10;}&#10;" />
+              <option name="updatedContent" value="package com.comarch.szkolenia.FormUp.controllers.rest;&#10;&#10;import com.comarch.szkolenia.FormUp.dao.impl.UserDAO;&#10;import com.comarch.szkolenia.FormUp.exceptions.LoginAlreadyExistException;&#10;import com.comarch.szkolenia.FormUp.model.User;&#10;import com.comarch.szkolenia.FormUp.services.impl.AuthenticationService;&#10;import lombok.RequiredArgsConstructor;&#10;import org.springframework.http.HttpStatus;&#10;import org.springframework.http.ResponseEntity;&#10;import org.springframework.web.bind.annotation.*;&#10;&#10;@RestController&#10;@RequestMapping(&quot;/rest/api/v1/users&quot;)&#10;@RequiredArgsConstructor&#10;public class UserApi {&#10;    private final UserDAO userDAO;&#10;    private final AuthenticationService authenticationService;&#10;&#10;    @GetMapping(&quot;/{id}&quot;)&#10;    public ResponseEntity&lt;User&gt; getById(@PathVariable(&quot;id&quot;) int id) {&#10;        return this.userDAO.getById(id)&#10;                .map(user -&gt; {&#10;                    user.setPassword(null);&#10;                    return ResponseEntity.ok(user);&#10;                })&#10;                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());&#10;    }&#10;&#10;    @GetMapping(&quot;&quot;)&#10;    public ResponseEntity&lt;User&gt; getByLogin(@RequestParam(&quot;login&quot;) String login) {&#10;        return this.userDAO.getByLogin(login)&#10;                .map(user -&gt; { &#10;                    user.setPassword(null);&#10;                    return ResponseEntity.ok(user);&#10;                })&#10;                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());&#10;    }&#10;&#10;    @PostMapping&#10;    public ResponseEntity&lt;User&gt; create(@RequestBody User user) {&#10;        try {&#10;            user.setId(0);&#10;            this.authenticationService.register(user);&#10;            user.setPassword(null);&#10;            return ResponseEntity.status(HttpStatus.CREATED).body(user);&#10;        } catch (LoginAlreadyExistException e) {&#10;            return ResponseEntity.status(HttpStatus.CONFLICT).build();&#10;        }&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

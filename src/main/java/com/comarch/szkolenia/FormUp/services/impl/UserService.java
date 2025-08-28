@@ -102,7 +102,8 @@ public class UserService implements IUserService {
 
     @Override
     public java.util.List<Trening> getTrainingsForUser(User user) {
-        if (user == null) return java.util.Collections.emptyList();
+        if (user == null)
+            return java.util.Collections.emptyList();
         return treningDAO.findByUserId(user.getId());
     }
 
